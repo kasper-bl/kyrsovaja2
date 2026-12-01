@@ -3,7 +3,7 @@
 @section('title', 'Профиль')
 
 @section('content')
-    {{-- Информация о пользователе --}}
+
     <section class="user-profile wrapper">
         <div class="user-profile__inner">
             @if ($user->avatar)
@@ -66,8 +66,6 @@
                         </article>
                     @endforeach
                 </div>
-
-                {{-- Пагинация --}}
                 @if ($favorites->hasPages())
                     <div class="catalog__pagination">
                         @for ($i = 1; $i <= $favorites->lastPage(); $i++)
@@ -102,9 +100,5 @@
 @endsection
 
 @section('styles')
-    <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
-@endsection
-
-@section('scripts')
-    <script src="{{ asset('js/pagination.js') }}"></script>
+    @vite('resources/css/profile.css')
 @endsection

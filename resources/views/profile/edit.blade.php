@@ -57,5 +57,5 @@
 @endsection
 
 @section('styles')
-    <link rel="stylesheet" href="{{ asset('css/editProfile.css') }}">
+    @vite('resources/css/editProfile.css')
 @endsection

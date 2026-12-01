@@ -64,9 +64,5 @@
 @endsection
 
 @section('styles')
-    <link rel="stylesheet" href="{{ asset('css/gamePage.css') }}">
-@endsection
-
-@section('scripts')
-    <script src="{{ asset('js/pagination.js') }}"></script>
+    @vite('resources/css/gamePage.css')
 @endsection

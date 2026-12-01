@@ -178,7 +178,3 @@
     </section>
 
 @endsection
-
-@section('scripts')
-    <script src="{{ asset('js/pagination.js') }}"></script>
-@endsection

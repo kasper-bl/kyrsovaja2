@@ -8,7 +8,6 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class GameService
 {
-
     public function getFilteredGames(array $filters): LengthAwarePaginator
     {
         $query = Game::query();
@@ -31,26 +30,36 @@ class GameService
             $query->where('min_age', '<=', (int) $filters['age']);
         }
 
-
         if (!empty($filters['players_min']) && !empty($filters['players_max'])) {
             $min = (int) $filters['players_min'];
             $max = (int) $filters['players_max'];
 
             $query->where('min_players', '>=', $min)
-                ->where('max_players', '<=', $max);
+                  ->where('max_players', '<=', $max);
         }
 
         $sort = $filters['sort'] ?? 'title';
-        match ($sort) {
-            'difficulty' => $query->orderByRaw("FIELD(difficulty, 'easy', 'normal', 'hard')"),
-            'duration'   => $query->orderBy('duration_minutes', 'asc'),
-            'age'        => $query->orderBy('min_age', 'asc'),
-            default      => $query->orderBy('title', 'asc'),
-        };
+        switch ($sort) {
+            case 'difficulty':
+                $query->orderByRaw("FIELD(difficulty, 'easy', 'normal', 'hard')");
+                break;
+
+            case 'duration':
+                $query->orderBy('duration_minutes', 'asc');
+                break;
+
+            case 'age':
+                $query->orderBy('min_age', 'asc');
+                break;
+
+            case 'title':
+            default:
+                $query->orderBy('title', 'asc');
+                break;
+        }
 
         return $query->paginate(6);
     }
-
 
     public function getAllCategories()
     {
