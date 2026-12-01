@@ -10,17 +10,11 @@ use Illuminate\Support\Str;
 
 class PasswordResetController extends Controller
 {
-    /**
-     * Показать форму запроса сброса пароля.
-     */
     public function showForgotPassword()
     {
         return view('auth.forgot-password');
     }
 
-    /**
-     * Обработать отправку ссылки для сброса пароля.
-     */
     public function sendResetLink(PasswordResetRequest $request)
     {
         $status = Password::sendResetLink($request->only('email'));
@@ -30,17 +24,11 @@ class PasswordResetController extends Controller
             : back()->withErrors(['email' => __($status)]);
     }
 
-    /**
-     * Показать форму ввода нового пароля.
-     */
     public function showResetPassword(string $token)
     {
         return view('auth.new-password', ['token' => $token]);
     }
 
-    /**
-     * Обработать сохранение нового пароля.
-     */
     public function updatePassword(NewPasswordRequest $request)
     {
         $status = Password::reset(

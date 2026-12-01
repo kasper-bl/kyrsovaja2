@@ -4,7 +4,6 @@
 
 @section('content')
 
-    {{-- Главный баннер --}}
     <section class="main-banner">
         <div class="main-banner__inner wrapper">
             <div class="main-banner__text">
@@ -17,11 +16,8 @@
         </div>
     </section>
 
-    {{-- Каталог --}}
     <section class="catalog wrapper" id="catalog">
         <div class="catalog__search-inner">
-
-            {{-- Поиск и сортировка --}}
             <div class="catalog__search-container">
                 <div class="catalog__searth-backgroung">
                     <form class="catalog__search" id="search-form" method="GET" action="{{ route('home') }}">
@@ -55,12 +51,9 @@
             </div>
 
             <div class="catalog__inner">
-
-                {{-- Фильтры (пока без логики) --}}
                 <div class="catalog__filters">
                     <form id="filter-form" class="filters__content">
 
-                        {{-- Тип --}}
                         <h3>Тип</h3>
                         @foreach ($categories as $category)
                             <div class="filters__category">
@@ -71,8 +64,6 @@
                                 </label>
                             </div>
                         @endforeach
-
-                        {{-- Кол-во игроков (слайдер) --}}
                         <h3>Кол-во игроков</h3>
                         <div class="catalog__slider">
                             <div class="slider__container">
@@ -85,7 +76,6 @@
                             <input type="hidden" name="players_max" id="players-max" value="{{ request('players_max', 6) }}">
                         </div>
 
-                        {{-- Возраст --}}
                         <h3>Возраст</h3>
                         <div class="filters__age">
                             @foreach ([3, 6, 10, 14, 16, 18] as $age)
@@ -97,7 +87,6 @@
                             @endforeach
                         </div>
 
-                        {{-- Сложность --}}
                         <h3>Сложность</h3>
                         <div class="filters__complexity">
                             <div>
@@ -123,14 +112,15 @@
                             </div>
                         </div>
                     </form>
-                    <a class="button" id="apply-filters" href="#">Применить</a>
-                    <a class="button button--secondary" id="reset-filters" href="#">Сбросить фильтры</a>
+                    <div class="catalog__filter-banner">
+                        <a class="button" id="apply-filters" href="#">Применить</a>
+                        <a class="" id="reset-filters" href="#">Сбросить фильтры</a>
+                    </div>
                 </div>
 
-                {{-- Контейнер, который будет обновляться через AJAX --}}
-                <div id="catalog-results" style="flex: 1; display: flex; flex-direction: column; gap: 30px;">
 
-                    {{-- Сетка карточек --}}
+                <div id="catalog-results">
+
                     <div class="catalog__container">
                         @foreach ($games as $game)
                             <a href="{{ route('game.show', $game->id) }}">
@@ -154,7 +144,6 @@
                         @endforeach
                     </div>
 
-                    {{-- Пагинация --}}
                     @if ($games->hasPages())
                         <div class="catalog__pagination">
                             @for ($i = 1; $i <= $games->lastPage(); $i++)
@@ -168,16 +157,6 @@
                                     </div>
                                 @endif
                             @endfor
-
-                            @if ($games->hasMorePages())
-                                <a href="{{ $games->nextPageUrl() }}">
-                                    <img src="{{ asset('img/icon/next.svg') }}" alt="next">
-                                </a>
-                            @endif
-
-                            <a href="{{ $games->url($games->lastPage()) }}">
-                                <img src="{{ asset('img/icon/end.svg') }}" alt="end">
-                            </a>
                         </div>
                     @endif
 
@@ -187,7 +166,6 @@
         </div>
     </section>
 
-    {{-- О нас --}}
     <section class="about-us" id="about-us">
         <div class="about-us__inner wrapper">
             <img src="{{ asset('img/banners/chess.png') }}" alt="chess">

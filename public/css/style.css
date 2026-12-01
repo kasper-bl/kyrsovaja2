@@ -30,10 +30,13 @@ input{
 
 button{
     border: none;
+    font-family: 'Rubik';
+    font-size: 0.9rem;
 }
 
 .button {
     cursor: pointer;
+    text-align: center;
     padding: 10px 22px;
     color: var(--text-white);
     border-radius: 50px;
@@ -155,7 +158,112 @@ button{
     max-width: 90%;
 }
 
+#random-game-btn{
+    max-width: 250px;
+}
 
+
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+.header__menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+    z-index: 4;
+}
+
+.header__menu span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-white, #fff);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.header__menu.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.header__menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.header__menu.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.menu__content {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 320px;
+    height: 100vh;
+    background-color: var(--body-color, #121212);
+    padding: 80px 30px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: right 0.3s ease;
+    z-index: 3;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.menu__content.active {
+    right: 0;
+}
+
+.menu__content .header__nav {
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu__content .header__nav a {
+    font-size: 1.2rem;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu__content .header__button {
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.menu__content .header__button .button,
+.menu__content .header__button form {
+    width: 100%;
+}
+
+.menu__content .header__button .button {
+    display: block;
+    text-align: center;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 2;
+    visibility: visible;
+}
 
 .catalog{
     width: 90%;
@@ -186,6 +294,7 @@ button{
 .catalog__search input{
     width: 83%;
     padding: 10px 30px;
+    border: 1px solid var(--bg-input);
     border-radius: 50px;
     color: var(--text-white);
     background-color: var(--bg-input);
@@ -195,7 +304,6 @@ button{
     border: 1px solid #fff;
 }
 
-/*SORT*/
 
 .catalog__sort{
     position: relative;
@@ -232,10 +340,6 @@ button{
     font-size: 1rem;
     color: var(--grey-text);
     transition: color 0.5s ease;
-}
-
-.sort__options p:last-child{
-    color: var(--text-white);
 }
 
 .sort__options p:hover{
@@ -285,12 +389,17 @@ button{
     background-color: var(--dark-blue-color);
     padding: 20px;
     width: 25%;
+    gap: 10px;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
+#reset-filters{
+    color: var(--grey-text);
+    text-align: center;
+}
 
 .catalog__filters > a{
     width: 50%;
@@ -298,7 +407,6 @@ button{
     margin: 0 auto;
 }
 
-/* Кастомные фильтры */
 .filter-item {
     display: block;
     cursor: pointer;
@@ -308,8 +416,16 @@ button{
     user-select: none;
 }
 
+.catalog__filter-banner{
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: flex-end;
+    gap: 30px;
+}
+
 .filter-item input {
-    display: none; /* скрываем стандартный чекбокс/радио */
+    display: none; 
 }
 
 .filter-item input:checked + span {
@@ -321,7 +437,6 @@ button{
     color: var(--text-white);
 }
 
-/* Возраст — сеткой 3 колонки */
 .filters__age {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -423,12 +538,12 @@ button{
 
 
 .catalog__pagination{
+    padding-top: 30px;
     display: flex;
     justify-content: flex-end;
     gap: 10px;
 }
 
-/*PAGINATION*/
 
 .catalog__pagination img{
     cursor: pointer;
@@ -461,8 +576,6 @@ button{
         var(--btn-color);
 }
 
-
-/* CARD*/
 
 .catalog__cart{
     min-width: 300px;
@@ -594,8 +707,6 @@ button{
     object-position: center;
 }
 
-/*FOOTER*/
-
 .footer{
     width: 90%;
     display: flex;
@@ -680,7 +791,6 @@ button{
         max-width: 100%;
     }
 
-    /*CATALOG*/
     .catalog__inner{
         flex-direction: column;
     }
@@ -697,35 +807,45 @@ button{
         width: 70%;
     }
 
-    /*FILTERS*/
     .catalog__filters{
         width: 100%;
     }
 }
 
 
-@media (max-width:768px){
-    .header__nav, .header__button{
+@media (max-width: 768px) {
+    .header__nav, 
+    .header__button {
         display: none;
     }
 
-    .header__menu{
-        display: block;
-        cursor: pointer;
+    .header__menu {
+        display: flex; 
     }
 
-    .footer{
+    .header__content {
+        display: none;
+    }
+
+    .footer {
         flex-direction: column;
         align-items: flex-start;
         gap: 20px;
     }
 
-    .footer__soc-networks{
+    .footer__soc-networks {
         flex-direction: row;
     }
 
-    .footer__form form{
+    .footer__form form {
         width: 100%;
+    }
+
+
+
+    .menu__content .header__nav,
+    .menu__content .header__button {
+        display: flex;
     }
 }
 

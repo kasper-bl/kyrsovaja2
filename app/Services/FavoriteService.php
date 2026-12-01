@@ -7,11 +7,6 @@ use Illuminate\Support\Facades\Auth;
 
 class FavoriteService
 {
-    /**
-     * Переключение статуса избранного для игры.
-     *
-     * @return string 'added' или 'removed'
-     */
     public function toggle(int $gameId): string
     {
         $userId = Auth::id();

@@ -11,7 +11,6 @@ class RegisterRequest extends FormRequest
         return true;
     }
 
-    // Правила валидации
     public function rules(): array
     {
         return [

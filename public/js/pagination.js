@@ -1,3 +1,23 @@
+// ===== Бургер-меню (перенесено из main.blade.php) =====
+const burgerMenu = document.getElementById('burger-menu');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuOverlay = document.getElementById('menu-overlay');
+const mobileLinks = document.querySelectorAll('.mobile-menu-link');
+
+function toggleMenu() {
+    burgerMenu.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+    menuOverlay.classList.toggle('active');
+    document.body.classList.toggle('no-scroll');
+}
+
+burgerMenu.addEventListener('click', toggleMenu);
+menuOverlay.addEventListener('click', toggleMenu);
+
+mobileLinks.forEach(link => {
+    link.addEventListener('click', toggleMenu);
+});
+
 
 function getCsrfToken() {
     const meta = document.querySelector('meta[name="csrf-token"]');
@@ -41,7 +61,6 @@ function loadCatalog(url, scrollPosition = 0, onAfterUpdate = null) {
             window.scrollTo(0, scrollPosition);
             history.pushState({}, '', url);
             
-            // 🆕 Синхронизируем слайдер с новым URL
             if (typeof window.syncSliderWithUrl === 'function') {
                 window.syncSliderWithUrl();
             }
@@ -51,9 +70,7 @@ function loadCatalog(url, scrollPosition = 0, onAfterUpdate = null) {
             window.location.href = url;
         });
 }
-// =========================================================================
-// 1. AJAX-ПАГИНАЦИЯ
-// =========================================================================
+
 document.addEventListener('click', function (e) {
     const link = e.target.closest('.catalog__pagination a');
     if (!link) return;
@@ -61,9 +78,7 @@ document.addEventListener('click', function (e) {
     loadCatalog(link.getAttribute('href'), window.scrollY);
 });
 
-// =========================================================================
-// 2. AJAX-ПОИСК
-// =========================================================================
+
 const searchForm = document.getElementById('search-form');
 if (searchForm) {
     searchForm.addEventListener('submit', function (e) {
@@ -73,9 +88,7 @@ if (searchForm) {
     });
 }
 
-// =========================================================================
-// 3. AJAX-СОРТИРОВКА
-// =========================================================================
+
 document.addEventListener('click', function (e) {
     const sortOption = e.target.closest('.sort__options p');
     if (!sortOption) return;
@@ -96,9 +109,7 @@ document.addEventListener('click', function (e) {
     });
 });
 
-// =========================================================================
-// 4. ДВОЙНОЙ СЛАЙДЕР ИГРОКОВ (mouse + touch)
-// =========================================================================
+
 const sliderContainer = document.querySelector('.slider__container');
 if (sliderContainer) {
     const track       = document.getElementById('slider-track');
@@ -130,10 +141,6 @@ if (sliderContainer) {
         inputMax.value = currentMax;
     }
 
-    /**
-     * 🆕 Синхронизирует слайдер с параметрами URL.
-     * Вызывается после каждого AJAX-обновления каталога.
-     */
     function syncSliderWithUrl() {
         const urlParams = new URLSearchParams(window.location.search);
         const urlMin = parseInt(urlParams.get('players_min'), 10);
@@ -146,7 +153,6 @@ if (sliderContainer) {
             currentMax = urlMax;
         }
 
-        // Защита: если min >= max, корректируем
         if (currentMin >= currentMax) {
             currentMax = currentMin + 1;
         }
@@ -154,7 +160,6 @@ if (sliderContainer) {
         updateSlider();
     }
 
-    // 🆕 Делаем функцию доступной глобально, чтобы loadCatalog мог её вызвать
     window.syncSliderWithUrl = syncSliderWithUrl;
 
     function dragHandle(handle, isLeft) {
@@ -204,9 +209,6 @@ if (sliderContainer) {
     syncSliderWithUrl();
 }
 
-// =========================================================================
-// 5. AJAX-ФИЛЬТРЫ
-// =========================================================================
 const applyButton = document.getElementById('apply-filters');
 const filterForm  = document.getElementById('filter-form');
 if (applyButton && filterForm) {
@@ -227,35 +229,27 @@ if (resetButton) {
     resetButton.addEventListener('click', function (e) {
         e.preventDefault();
 
-        // 1. Сбрасываем все чекбоксы и радио в форме
         if (filterForm) {
             filterForm.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function (input) {
                 input.checked = false;
             });
         }
 
-        // 2. Сбрасываем слайдер к дефолтным значениям
         if (typeof window.syncSliderWithUrl === 'function') {
-            // Временно меняем URL на чистый, чтобы syncSliderWithUrl взял дефолты
             const cleanUrl = window.location.pathname;
             history.pushState({}, '', cleanUrl);
             window.syncSliderWithUrl();
         }
 
-        // 3. Очищаем поле поиска, если есть
         const searchInput = document.querySelector('#search-form input[name="search"]');
         if (searchInput) {
             searchInput.value = '';
         }
 
-        // 4. Загружаем каталог без фильтров
         loadCatalog(window.location.pathname, window.scrollY);
     });
 }
 
-// =========================================================================
-// 6. ИЗБРАННОЕ — ОДИН делегат вместо двух
-// =========================================================================
 document.addEventListener('click', function (e) {
     const icon = e.target.closest('.favorite-icon');
     const removeIcon = e.target.closest('.remove-favorite');
@@ -302,9 +296,6 @@ document.addEventListener('click', function (e) {
         });
 });
 
-// =========================================================================
-// 7. СЛУЧАЙНАЯ ИГРА
-// =========================================================================
 const randomBtn = document.getElementById('random-game-btn');
 if (randomBtn) {
     randomBtn.addEventListener('click', function (e) {

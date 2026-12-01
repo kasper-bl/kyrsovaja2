@@ -14,7 +14,6 @@ class HomeController extends Controller
 
     public function index(Request $request): View
     {
-        // Собираем только нужные поля из запроса для фильтрации
         $filters = $request->only([
             'search', 
             'categories', 
@@ -25,7 +24,6 @@ class HomeController extends Controller
             'sort'
         ]);
 
-        // Получаем данные через сервис
         $games = $this->gameService->getFilteredGames($filters)->withQueryString();
         $categories = $this->gameService->getAllCategories();
 

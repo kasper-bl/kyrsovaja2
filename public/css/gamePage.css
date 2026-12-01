@@ -54,8 +54,6 @@ input{
     font-weight: bold;
 }
 
-
-/*HEADER*/
 .header{
     width: 90%;
     display: flex;
@@ -116,8 +114,6 @@ input{
     gap: 20px;
 }
 
-
-/*GAME-CART*/
 
 .game-cart{
     display: flex;
@@ -196,6 +192,11 @@ input{
   max-height: 420px;
 }
 
+.game-cart__image-wrapper img:first-child {
+  width: 500px;
+  height: 620px;
+}
+
 .game-cart__image-wrapper::before,
 .game-cart__image-wrapper::after {
   content: '';
@@ -211,8 +212,8 @@ input{
 
 .favorite-icon {
     position: absolute;
-    right: 64px;
-    bottom: 0;
+    right: 10px;
+    bottom: -180px;
     width: 35px;
     height: 35px;
     cursor: pointer;
@@ -231,8 +232,6 @@ input{
     filter: drop-shadow(0 0 5px var(--btn-color));
 }
 
-/*FOOTER*/
-/*FOOTER*/
 
 .footer{
     width: 90%;

@@ -15,6 +15,14 @@
         <div class="header__logo">
             <a href="{{ url('/') }}"><img src="{{ asset('img/icon/logo.svg') }}" alt="logo"></a>
         </div>
+        
+        <!-- Кнопка бургер-меню -->
+        <div class="header__menu" id="burger-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
         <div class="header__content">
             <nav class="header__nav">
                 <a href="{{ url('/') }}#catalog">Каталог</a>
@@ -36,6 +44,28 @@
         </div>
     </header>
 
+    <div class="menu__content" id="mobile-menu">
+        <nav class="header__nav">
+            <a href="{{ url('/') }}#catalog" class="mobile-menu-link">Каталог</a>
+            <a href="{{ url('/') }}#about-us" class="mobile-menu-link">О нас</a>
+            <a href="{{ url('/') }}#footer" class="mobile-menu-link">Контакты</a>
+        </nav>
+        <div class="header__button">
+            @auth
+                <a href="{{ route('profile') }}" class="button mobile-menu-link">Профиль</a>
+                <form method="POST" action="{{ route('logout') }}" style="display:inline; width: 100%;">
+                    @csrf
+                    <button type="submit" class="button" style="width: 100%;">Выход</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="button mobile-menu-link">Вход</a>
+                <a href="{{ route('register') }}" class="button mobile-menu-link">Регистрация</a>
+            @endauth
+        </div>
+    </div>
+
+    <div class="menu-overlay" id="menu-overlay"></div>
+
     <main>
         @yield('content')
     </main>
@@ -52,5 +82,6 @@
     </footer>
     
     @yield('scripts')
+    
 </body>
 </html>

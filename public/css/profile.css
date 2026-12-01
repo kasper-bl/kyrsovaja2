@@ -61,7 +61,6 @@ input{
 }
 
 
-/*HEADER*/
 .header{
     width: 90%;
     display: flex;
@@ -128,7 +127,6 @@ main{
                 radial-gradient(circle 250px at right 70%, #004ca25e, transparent 100%);
 }
 
-/*USER-PROFILE*/
 
 .user-profile{
     width: 90%;
@@ -175,7 +173,11 @@ main{
 
 }
 
-/*FAVORIT-GAMES*/
+.user-profile__inner img{
+    width: 350px;
+    height: 350px;
+}
+
 
 .favorit-games{
     width: 90%;
@@ -316,14 +318,9 @@ main{
     width: 290px;
     z-index: 1;
 }
-
-.cart__top img:nth-child(2){
-    width: 100px;
-    height: auto;
-}
-
 .cart__top img:nth-child(1){
     width: 50px;
+    cursor: pointer;
     height: auto;
 }
 
@@ -460,8 +457,6 @@ main{
         var(--btn-color);
 }
 
-
-/*FOOTER*/
 
 .footer{
     width: 90%;
