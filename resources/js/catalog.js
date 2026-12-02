@@ -1,6 +1,6 @@
 import { loadCatalog } from './utils.js';
 
-// ----- Пагинация -----
+
 function initPagination() {
     document.addEventListener('click', function (e) {
         const link = e.target.closest('.catalog__pagination a');
@@ -10,7 +10,6 @@ function initPagination() {
     });
 }
 
-// ----- Поиск -----
 function initSearchForm() {
     const searchForm = document.getElementById('search-form');
     if (!searchForm) return;
@@ -22,7 +21,7 @@ function initSearchForm() {
     });
 }
 
-// ----- Сортировка -----
+
 function initSort() {
     document.addEventListener('click', function (e) {
         const sortOption = e.target.closest('.sort__options p');
@@ -43,7 +42,6 @@ function initSort() {
     });
 }
 
-// ----- Двойной слайдер игроков -----
 function initPlayersSlider() {
     const sliderContainer = document.querySelector('.slider__container');
     if (!sliderContainer) return;

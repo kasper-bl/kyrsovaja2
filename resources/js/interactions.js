@@ -1,6 +1,5 @@
 import { getCsrfToken } from './utils.js';
 
-// ----- Бургер-меню -----
 function initBurgerMenu() {
     const burgerMenu  = document.getElementById('burger-menu');
     const mobileMenu  = document.getElementById('mobile-menu');

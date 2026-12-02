@@ -1,97 +1,4 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-a{
-    text-decoration: none;
-    color: var(--text-white);
-}
-
-
-html{
-    scroll-behavior: smooth;
-}
-
-body{
-    background-color: var(--body-color);
-}
-
-input{
-    outline: none;
-    border: none;
-}
-.wrapper{
-    padding: 50px 0;
-    margin: 0 auto;
-    max-width: 1440px;
-}
-
-.button {
-    cursor: pointer;
-    padding: 10px 22px;
-    color: var(--text-white);
-    border-radius: 50px;
-    box-shadow: inset 0 0 5px 1px rgba(255, 255, 255, 0.548);
-    background: 
-        radial-gradient(ellipse at center bottom, rgba(255, 255, 255, 0.315), transparent 50%),
-        var(--btn-color);
-}
-
-.button:hover{
-    background-color: var(--btn-hover);
-    box-shadow: inset 0 0 5px 1px rgba(255, 255, 255, 0.548),  0 0 10px var(--btn-hover);
-}
-
-.blue-text{
-    color: var(--blue-text);
-    font-weight: bold;
-}
-
-
-main{
-     background: radial-gradient(circle 200px at left 30%, #004ca25e, transparent 100%),
-                radial-gradient(circle 200px at right 65%, #004ca25e, transparent 100%);
-}
-
-
-.header{
-    width: 90%;
-    display: flex;
-    justify-content: space-between;
-}
-
-.header__menu{
-    display: none;
-}
-
-.menu__content{
-    display: none;
-}
-
-.header__content{
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.header__logo img, .footer__inner img{
-    cursor: pointer;
-}
-
-.header__nav{
-    display: flex;
-    gap: 20px;
-    
-}
-
-.header__button{
-    display: flex;
-    gap: 20px;
-}
-
-
+/* Основной контейнер профиля */
 .user-profile {
     display: flex;
     flex-direction: column;
@@ -100,7 +7,7 @@ main{
     padding: 40px 20px;
 }
 
-
+/* Аватар */
 .user-profile__avatar-image {
     width: 300px;
     height: auto;
@@ -108,6 +15,7 @@ main{
     object-fit: cover;
 }
 
+/* Форма */
 .user-profile__form {
     width: 100%;
     max-width: 500px;
@@ -139,6 +47,7 @@ main{
     outline: none;
 }
 
+/* Загрузка файла (аватар) */
 .form__file-input-wrapper {
     position: relative;
     display: flex;
@@ -180,6 +89,7 @@ main{
     z-index: 1;
 }
 
+/* Кнопка отправки */
 .form__submit-button {
     margin-top: 10px;
     padding: 12px 24px;
@@ -197,79 +107,25 @@ main{
     background-color: #d6303b;
 }
 
-
-.footer{
-    width: 90%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
+/* Уведомления (успех и ошибки) */
+.alert-success {
+    background-color: #13C25C;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    max-width: 500px;
+    text-align: center;
 }
 
-.footer__soc-networks{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
+.error {
+    color: var(--red-text);
+    font-size: 0.75rem;
+    margin-top: -5px;
 }
 
-.footer__img{
-    display: flex;
-    gap: 10px;
-}
-
-.footer__form input{
-    flex: 1;
-    background-color: transparent;
-    border: none;
-    font-size: 16px;
-    outline: none;
-    padding: 8px 12px;
-    border-radius: 50px;
-    background-color: var(--bg-input);
-}
-
-.footer__form form{
-    padding: 10px 10px;
-    display: flex;
-    width: 550px;
-    border-radius: 50px;
-    background-color: var(--bg-input);
-}
-
-.footer__form button{
-    border: none;
-}
-
-.footer__form form:focus-within{
-  border: 1px solid #fff;
-}
-
-@media (max-width:768px){
-    .wrapper{
-        padding: 20px 0;
-    }
-    .header__nav, .header__button{
-        display: none;
-    }
-
-    .header__menu{
-        display: block;
-        cursor: pointer;
-    }
-
-    .footer{
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-    }
-
-    .footer__soc-networks{
-        flex-direction: row;
-    }
-
-    .footer__form form{
-        width: 100%;
-    }
+/* Адаптив для страницы редактирования */
+@media (max-width: 768px) {
     .user-profile {
         padding: 20px 10px;
     }
@@ -300,28 +156,4 @@ main{
     .form__submit-button {
         padding: 10px 20px;
     }
-}
-
-
-@media (max-width:360px){
-    .footer__form input{
-        padding: 0;
-    }
-
-}
-
-.alert-success {
-    background-color: #13C25C;
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    max-width: 500px;
-    text-align: center;
-}
-
-.error {
-    color: var(--red-text);
-    font-size: 0.75rem;
-    margin-top: -5px;
 }
