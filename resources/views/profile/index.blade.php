@@ -98,7 +98,3 @@
         </div>
     </section>
 @endsection
-
-@section('styles')
-    @vite('resources/css/profile.css')
-@endsection

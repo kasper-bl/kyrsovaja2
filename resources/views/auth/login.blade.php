@@ -36,6 +36,7 @@
         </div>
     </section>
 @endsection
+
 @section('styles')
     @vite('resources/css/auth.css')
 @endsection

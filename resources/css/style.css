@@ -388,7 +388,7 @@ body.no-scroll {
 .catalog__filters{
     background-color: var(--dark-blue-color);
     padding: 20px;
-    width: 100%;
+    width: 25%;
     gap: 10px;
     border-radius: 10px;
     display: flex;
@@ -865,11 +865,5 @@ body.no-scroll {
 
     .catalog__search{
         gap: 5px;
-    }
-}
-
-@media (max-width:360px){
-    .footer__form input{
-        padding: 0;
     }
 }
